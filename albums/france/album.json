@@ -1,0 +1,27 @@
+{
+  "title": "France",
+  "category": "Travel",
+  "description": "A handful of walks past old stone, river bends and paths that are best taken slowly.",
+  "cover": "006.webp",
+  "cover_position": [
+    50,
+    60
+  ],
+  "position": 4,
+  "order": [
+    "006.webp",
+    "005.webp",
+    "004.webp",
+    "002.webp",
+    "003.webp",
+    "001.webp"
+  ],
+  "captions": {
+    "001.webp": "A churchyard and bare trees at sundown.",
+    "002.webp": "A church beyond the trees across a steep ravine.",
+    "003.webp": "A stone courtyard tucked against a cliff.",
+    "004.webp": "Moss-covered steps between steep stone walls.",
+    "005.webp": "Late sunlight on a town beside a bend in the river.",
+    "006.webp": "A weathered stone arch and a sunlit path."
+  }
+}

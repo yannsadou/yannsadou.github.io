@@ -1,491 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Art & Paintings – Yann Sadou</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="style.css" />
-
-  <style>
-    /* ---- Page theme (sits nicely on the starry background) ---- */
-    :root{
-      --glass: rgba(255,255,255,0.08);
-      --glass2: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.14);
-      --txt: rgba(255,255,255,0.92);
-      --txt2: rgba(255,255,255,0.72);
-      --shadow: 0 18px 60px rgba(0,0,0,0.38);
-      --radius: 18px;
-      --max: 1400px;
-    }
-
-    body{
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, system-ui, "SF Pro Text","Helvetica Neue", Arial, sans-serif;
-      color: var(--txt);
-      background: transparent; /* important: stars canvas stays visible */
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* content above stars */
-    header, main, footer{ position: relative; z-index: 1; }
-
-    header{
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .title{
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      text-shadow: 0 0 22px rgba(124,199,255,0.14);
-    }
-
-    .subtitle{
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--txt2);
-    }
-
-    .back-link{
-      font-size: 13px;
-      color: rgba(255,255,255,0.88);
-      text-decoration: none;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      background: var(--glass2);
-      backdrop-filter: blur(14px);
-      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
-      white-space: nowrap;
-    }
-    .back-link:hover{
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.22);
-      transform: translateY(-1px);
-      text-decoration: none;
-    }
-
-    main{
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 6px 20px 46px;
-    }
-
-    /* ---- Intro block ---- */
-    .intro{
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      box-shadow: var(--shadow);
-      padding: 16px 16px 14px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .intro::before{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      background: radial-gradient(800px 260px at 20% 10%, rgba(124,199,255,0.16), transparent 60%),
-                  radial-gradient(700px 280px at 80% 0%, rgba(255,255,255,0.10), transparent 55%);
-      pointer-events:none;
-    }
-
-    .intro h1{
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      position: relative;
-    }
-
-    .intro p{
-      margin: 10px 0 0;
-      font-size: 14px;
-      line-height: 1.7;
-      color: rgba(255,255,255,0.80);
-      max-width: 1040px;
-      position: relative;
-    }
-
-    .chips{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin-top: 12px;
-      position: relative;
-    }
-
-    .chip{
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: rgba(255,255,255,0.78);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    /* ---- Grid ---- */
-    .grid{
-      display:grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    /* ---- Painting Card ---- */
-    .card{
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 16px 46px rgba(0,0,0,0.34);
-      overflow: hidden;
-      display:flex;
-      flex-direction:column;
-
-      opacity: 0;
-      transform: translateY(10px);
-      transition: transform 650ms ease, opacity 650ms ease, border-color 200ms ease;
-      will-change: transform;
-    }
-    .card.reveal{
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .media{
-      height: 340px;
-      position: relative;
-      overflow: hidden;
-      cursor: zoom-in;
-      background: rgba(255,255,255,0.04);
-    }
-
-    .media img{
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1);
-      transition: transform 420ms ease;
-      display:block;
-    }
-
-    /* fancy overlay */
-    .media::after{
-      content:"";
-      position:absolute;
-      inset:0;
-      background: linear-gradient(to top, rgba(0,0,0,0.60), rgba(0,0,0,0) 62%);
-      opacity: 0.35;
-      transition: opacity 250ms ease;
-      pointer-events:none;
-    }
-
-    /* hover zoom */
-    .card:hover .media img{ transform: scale(1.07); }
-    .card:hover .media::after{ opacity: 0.55; }
-    .card:hover{ border-color: rgba(124,199,255,0.30); }
-
-    /* tilt effect (applied via JS) */
-    .card.tilt{
-      transition: transform 120ms ease, border-color 200ms ease, box-shadow 200ms ease;
-    }
-
-    .card-body{
-      padding: 12px 14px 14px;
-    }
-
-    .card-title{
-      text-align:center;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-      margin: 0 0 2px;
-      color: rgba(255,255,255,0.92);
-    }
-
-    .card-meta{
-      text-align:center;
-      font-size: 12px;
-      color: rgba(255,255,255,0.62);
-      margin-bottom: 8px;
-    }
-
-    .card-desc{
-      font-size: 13px;
-      color: rgba(255,255,255,0.78);
-      line-height: 1.6;
-    }
-
-    /* ---- Lightbox ---- */
-    .lightbox{
-      position: fixed;
-      inset: 0;
-      display:none;
-      z-index: 999;
-      background: rgba(0,0,0,0.74);
-      backdrop-filter: blur(10px);
-      align-items:center;
-      justify-content:center;
-      padding: 18px;
-    }
-    .lightbox.open{ display:flex; }
-
-    .lightbox-inner{
-      width: min(1100px, 96vw);
-      max-height: 86vh;
-      border-radius: 18px;
-      overflow:hidden;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.06);
-      box-shadow: 0 20px 80px rgba(0,0,0,0.48);
-    }
-
-    .lightbox-img{
-      width: 100%;
-      height: 100%;
-      max-height: 86vh;
-      object-fit: contain;
-      background: rgba(0,0,0,0.22);
-      display:block;
-    }
-
-    .lightbox-close{
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 1000;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
-      color: rgba(255,255,255,0.92);
-      padding: 8px 12px;
-      cursor:pointer;
-      transition: transform 180ms ease, background 180ms ease;
-    }
-    .lightbox-close:hover{
-      transform: translateY(-1px);
-      background: rgba(255,255,255,0.12);
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      .card, .media img, .back-link{ transition: none; }
-      .card.tilt{ transition:none; }
-    }
-  </style>
-</head>
-
-<body>
-  <!-- Put canvas in BODY (you already discovered this ✅) -->
-  <canvas id="stars" aria-hidden="true"></canvas>
-
-  <header>
-    <div>
-      <div class="title">Art & Paintings</div>
-      <div class="subtitle">Personal projects & visual experiments</div>
-    </div>
-    <a class="back-link" href="index.html">← Back to main site</a>
-  </header>
-
-  <main>
-    <div class="intro">
-      <h1>A small gallery of my visual work</h1>
-      <p>
-        Beyond engineering and research, I enjoy creating visual pieces—digital paintings and small personal projects—
-        exploring color, composition, and sometimes science-inspired themes. This page is a curated selection of my work.
-        <strong>Click any piece</strong> to view it larger.
-      </p>
-      <div class="chips">
-        <span class="chip">Digital painting</span>
-        <span class="chip">Procreate</span>
-        <span class="chip">Space-inspired</span>
-        <span class="chip">Personal projects</span>
-      </div>
-    </div>
-
-    <div class="grid">
-      <!-- CARD 1 -->
-      <div class="card">
-        <div class="media">
-          <img src="assets/paintings/Astronaut.png" alt="Astronaut" />
-        </div>
-        <div class="card-body">
-          <div class="card-title">Astronaut</div>
-          <div class="card-meta">Digital · Year</div>
-          <div class="card-desc">
-            My most recent painting—an homage to my dream of becoming an astronaut and my fascination for the cosmos.
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 2 -->
-      <div class="card">
-        <div class="media">
-          <img src="assets/paintings/Universe.png" alt="Universe" />
-        </div>
-        <div class="card-body">
-          <div class="card-title">Universe</div>
-          <div class="card-meta">Digital · Year</div>
-          <div class="card-desc">
-            A playful scene: a cat spending hours watching our solar system—my way of expressing awe for the Universe.
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 3 -->
-      <div class="card">
-        <div class="media">
-          <img src="assets/paintings/Lighthouse.png" alt="Lighthouse" />
-        </div>
-        <div class="card-body">
-          <div class="card-title">Lighthouse</div>
-          <div class="card-meta">Digital · Year</div>
-          <div class="card-desc">
-            A romantic contrast between a lighthouse’s beam and the last sunlight on the horizon.
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 4 -->
-      <div class="card">
-        <div class="media">
-          <img src="assets/paintings/Iris.png" alt="Iris" />
-        </div>
-        <div class="card-body">
-          <div class="card-title">Iris</div>
-          <div class="card-meta">Digital · Year</div>
-          <div class="card-desc">
-            I’ve always been fascinated by eyes—the feeling that you can read a soul just by looking closely.
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 5 -->
-      <div class="card">
-        <div class="media">
-          <img src="assets/paintings/Cat.png" alt="Cat" />
-        </div>
-        <div class="card-body">
-          <div class="card-title">Cat</div>
-          <div class="card-meta">Digital · Year</div>
-          <div class="card-desc">
-            A memory from my hometown: my cats endlessly playing with toilet paper rolls.
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 6 -->
-      <div class="card">
-        <div class="media">
-          <img src="assets/paintings/Mountains.png" alt="Mountains" />
-        </div>
-        <div class="card-body">
-          <div class="card-title">Mountains</div>
-          <div class="card-meta">Digital · Year</div>
-          <div class="card-desc">
-            Born in the Pyrenees, I’ve always felt connected to nature—mountains under a starry night feel like home.
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 7 -->
-      <div class="card">
-        <div class="media">
-          <img src="assets/paintings/Galaxy.png" alt="Galaxy" />
-        </div>
-        <div class="card-body">
-          <div class="card-title">Galaxy</div>
-          <div class="card-meta">Digital · Year</div>
-          <div class="card-desc">
-            My very first painting—trying to capture the beauty of our galaxy on a clear night sky.
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" type="button">Close ✕</button>
-    <div class="lightbox-inner">
-      <img class="lightbox-img" id="lightboxImg" alt="Expanded artwork" />
-    </div>
-  </div>
-
-  <script src="stars.js"></script>
-
-  <script>
-    /* --- Reveal on scroll --- */
-    const cards = Array.from(document.querySelectorAll(".card"));
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) e.target.classList.add("reveal");
-      }
-    }, { threshold: 0.10 });
-    cards.forEach(c => io.observe(c));
-
-    /* --- Lightbox --- */
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const closeBtn = document.getElementById("lightboxClose");
-
-    function openLightbox(src, alt){
-      lightboxImg.src = src;
-      lightboxImg.alt = alt || "Artwork";
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-    function closeLightbox(){
-      lightbox.classList.remove("open");
-      lightbox.setAttribute("aria-hidden", "true");
-      lightboxImg.src = "";
-      document.body.style.overflow = "";
-    }
-
-    document.querySelectorAll(".media img").forEach(img => {
-      img.addEventListener("click", () => openLightbox(img.src, img.alt));
-    });
-
-    closeBtn.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
-
-    /* --- Fancy tilt on hover (desktop) --- */
-    const supportsHover = window.matchMedia("(hover:hover)").matches;
-    if (supportsHover){
-      cards.forEach(card => {
-        card.classList.add("tilt");
-        const strength = 7; // degrees
-
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-
-          const rx = (0.5 - py) * strength;
-          const ry = (px - 0.5) * strength;
-
-          card.style.transform = `translateY(0) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
-    }
-  </script>
-</body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090f17"><meta name="description" content="Digital paintings by Yann Sadou, including space-inspired art, landscapes and mission identities."><meta name="author" content="Yann Sadou"><title>Art &amp; Paintings | Yann Sadou</title><link rel="canonical" href="https://yannsadou.github.io/paintings.html"><meta property="og:type" content="website"><meta property="og:title" content="Art &amp; Paintings | Yann Sadou"><meta property="og:description" content="Digital paintings by Yann Sadou, including space-inspired art, landscapes and mission identities."><meta property="og:url" content="https://yannsadou.github.io/paintings.html"><meta property="og:image" content="https://yannsadou.github.io/assets/media/art-galaxy.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yann Sadou", "url": "https://yannsadou.github.io/", "jobTitle": "PhD Researcher in Aerospace Engineering", "affiliation": {"@type": "Organization", "name": "Politecnico di Milano"}, "sameAs": ["https://orcid.org/0009-0004-6736-5677"], "image": "https://yannsadou.github.io/assets/media/portrait.webp"}</script><noscript><style>.menu-toggle{display:none!important}@media(max-width:850px){.site-header{height:auto;position:relative;margin:0}.nav-wrap{flex-wrap:wrap;padding:10px 0}.nav-links{position:static;display:flex;flex-direction:row;flex-wrap:wrap;padding:0;gap:6px;max-height:none}.nav-links a{font-size:.8rem;border:0;padding:4px}.hero,.page-hero{padding-top:55px}}.lab-tabs,.filter-bar,.search-box{display:none}</style></noscript></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html" aria-label="Yann Sadou, homepage"><img class="brand-mark" src="assets/mark.svg" width="36" height="36" alt=""><span>Yann Sadou<small>Space systems engineer</small></span></a><button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="nav-links" id="site-nav" aria-label="Main navigation"><a href="projects.html">Work</a><a href="research.html">Research</a><a href="index.html#about">About</a><a href="teaching.html">Teaching</a><a href="paintings.html" aria-current="page">Art</a><a href="photography.html">Photography</a><a href="index.html#contact">Contact</a><a href="cv.html" class="nav-cv">CV</a></nav>
+</div></header>
+<main id="main"><section class="page-hero image-hero"><img src="assets/media/art-galaxy.webp" alt="" width="1638" height="1144" class="page-hero-image" fetchpriority="high"><div class="wrap"><div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Art & paintings</div><p class="eyebrow">Art &amp; paintings</p>
+<h1>A different kind of work.</h1>
+<p class="lede">I have always loved drawing and painting, although it is not something I do for a living. Here are some of my digital paintings and creative projects — a little collection of the things that catch my imagination.</p>
+</div></section>
+<section class="section" id="gallery"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">The gallery</p>
+<h2>Personal paintings.</h2>
+</div><p class="lede">Most of these were made in Procreate. Some are inspired by space, some by home, and some just by cats being cats. Select an artwork to see it in full.</p>
+</div><div class="art-grid"><article class="art-card reveal"><button class="art-button" type="button" data-gallery="personal" data-lightbox="assets/media/art-astronaut.webp" data-caption="Astronaut · 2021. A nod to my childhood dream of becoming an astronaut. I wanted something a little less literal than a spacesuit floating in space." aria-label="Enlarge Astronaut"><img src="assets/media/art-astronaut.webp" alt="Astronaut" width="1636" height="1500" class="" loading="lazy" decoding="async"></button><h3>Astronaut</h3>
+<p class="meta">2021 · Digital painting</p>
+<p>A nod to my childhood dream of becoming an astronaut. I wanted something a little less literal than a spacesuit floating in space.</p>
+</article>
+<article class="art-card reveal"><button class="art-button" type="button" data-gallery="personal" data-lightbox="assets/media/art-universe.webp" data-caption="Universe · 2021. A cat watching the Solar System through a window. Honestly, I could spend hours doing exactly the same thing." aria-label="Enlarge Universe"><img src="assets/media/art-universe.webp" alt="Universe" width="1626" height="1638" class="" loading="lazy" decoding="async"></button><h3>Universe</h3>
+<p class="meta">2021 · Digital painting</p>
+<p>A cat watching the Solar System through a window. Honestly, I could spend hours doing exactly the same thing.</p>
+</article>
+<article class="art-card reveal"><button class="art-button" type="button" data-gallery="personal" data-lightbox="assets/media/art-lighthouse.webp" data-caption="Lighthouse · 2020. I was playing with the last light of sunset and the artificial beam of a lighthouse — two very different kinds of light in the same scene." aria-label="Enlarge Lighthouse"><img src="assets/media/art-lighthouse.webp" alt="Lighthouse" width="1634" height="1632" class="" loading="lazy" decoding="async"></button><h3>Lighthouse</h3>
+<p class="meta">2020 · Digital painting</p>
+<p>I was playing with the last light of sunset and the artificial beam of a lighthouse — two very different kinds of light in the same scene.</p>
+</article>
+<article class="art-card reveal"><button class="art-button" type="button" data-gallery="personal" data-lightbox="assets/media/art-iris.webp" data-caption="Iris · 2020. I have always been fascinated by eyes and by how much they can communicate without a single word." aria-label="Enlarge Iris"><img src="assets/media/art-iris.webp" alt="Iris" width="1632" height="1632" class="" loading="lazy" decoding="async"></button><h3>Iris</h3>
+<p class="meta">2020 · Digital painting</p>
+<p>I have always been fascinated by eyes and by how much they can communicate without a single word.</p>
+</article>
+<article class="art-card reveal"><button class="art-button" type="button" data-gallery="personal" data-lightbox="assets/media/art-cat.webp" data-caption="Cat · 2020. Inspired by my cat back home, who had a very serious passion for destroying rolls of toilet paper." aria-label="Enlarge Cat"><img src="assets/media/art-cat.webp" alt="Cat" width="1638" height="1524" class="" loading="lazy" decoding="async"></button><h3>Cat</h3>
+<p class="meta">2020 · Digital painting</p>
+<p>Inspired by my cat back home, who had a very serious passion for destroying rolls of toilet paper.</p>
+</article>
+<article class="art-card reveal"><button class="art-button" type="button" data-gallery="personal" data-lightbox="assets/media/art-mountains.webp" data-caption="Mountains · 2020. Growing up around the Pyrenees, mountains under a starry sky have always felt like home." aria-label="Enlarge Mountains"><img src="assets/media/art-mountains.webp" alt="Mountains" width="1632" height="1632" class="" loading="lazy" decoding="async"></button><h3>Mountains</h3>
+<p class="meta">2020 · Digital painting</p>
+<p>Growing up around the Pyrenees, mountains under a starry sky have always felt like home.</p>
+</article>
+<article class="art-card reveal"><button class="art-button" type="button" data-gallery="personal" data-lightbox="assets/media/art-galaxy.webp" data-caption="Galaxy · 2019. My first digital painting. It is no Van Gogh, but it was where all of this started, so it remains one of my favourites." aria-label="Enlarge Galaxy"><img src="assets/media/art-galaxy.webp" alt="Galaxy" width="1638" height="1144" class="" loading="lazy" decoding="async"></button><h3>Galaxy</h3>
+<p class="meta">2019 · Digital painting</p>
+<p>My first digital painting. It is no Van Gogh, but it was where all of this started, so it remains one of my favourites.</p>
+</article>
+</div></div></section>
+<section class="section light-alt"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Project artwork</p>
+<h2>Designing for a mission.</h2>
+</div><p class="lede">A visual identity can help a team communicate a project in a memorable way. I had a lot of fun turning the ideas behind our SEEDS work into logos.</p>
+</div><div class="art-projects"><article class="art-card reveal"><button class="art-button" type="button" data-gallery="mission" data-lightbox="assets/media/seeds-logo.webp" data-caption="SEEDS XV · 2023. I wanted the helmet of an astronaut to reflect both missions: the HEMERA lander in front and the ECLIPSE station behind. The flags represent the three host countries." aria-label="Enlarge SEEDS XV"><img src="assets/media/seeds-logo.webp" alt="SEEDS XV" width="500" height="500" class="" loading="lazy" decoding="async"></button><h3>SEEDS XV</h3>
+<p class="meta">2023 · Digital painting</p>
+<p>I wanted the helmet of an astronaut to reflect both missions: the HEMERA lander in front and the ECLIPSE station behind. The flags represent the three host countries.</p>
+</article>
+<article class="art-card reveal"><button class="art-button" type="button" data-gallery="mission" data-lightbox="assets/media/station-logo.webp" data-caption="ECLIPSE · 2023. I chose a simple black-and-white eclipse motif inspired by the visual identity of the emerging commercial space sector." aria-label="Enlarge ECLIPSE"><img src="assets/media/station-logo.webp" alt="ECLIPSE" width="1600" height="414" class="" loading="lazy" decoding="async"></button><h3>ECLIPSE</h3>
+<p class="meta">2023 · Digital painting</p>
+<p>I chose a simple black-and-white eclipse motif inspired by the visual identity of the emerging commercial space sector.</p>
+</article>
+</div></div></section>
+</main>
+<footer class="site-footer" id="contact"><div class="wrap"><div class="footer-main"><div><p class="eyebrow">Get in touch</p>
+<h2>Let's talk about<br>what comes next.</h2>
+<p>If you work on space infrastructure, power systems or mission architecture — or if you are a student trying to find your way into aerospace — I would genuinely enjoy hearing from you.</p>
+<a class="contact-link" href="mailto:yann.sadou@polimi.it">yann.sadou@polimi.it</a><p class="muted" style="font-size:.85rem;margin-top:8px">Based in Milan, Italy · Open to research and engineering collaborations</p>
+</div><div class="footer-column"><strong>Explore</strong><a href="projects.html">Project portfolio</a><a href="research.html">Research & publications</a><a href="cv.html">CV & background</a><a href="teaching.html">Teaching & mentoring</a><a href="paintings.html">Art & paintings</a><a href="photography.html">Photography</a><a href="index.html#letterbox">Adventurer’s letterbox</a></div><div class="footer-column"><strong>Elsewhere</strong><a class="" href="https://orcid.org/0009-0004-6736-5677" target="_blank" rel="noopener noreferrer">ORCID</a><a class="" href="assets/documents/Yann-Sadou-CV.pdf" download>Download CV</a><a href="index.html#medias">Interviews & media</a></div></div><div class="footer-bottom"><span>© 2026 Yann Sadou. Built for the curious.</span><span>Per aspera ad astra · <a href="index.html">Home</a></span></div></div></footer>
+<button class="back-top" type="button" hidden>Back to top</button><dialog class="lightbox" aria-label="Image gallery"><div class="lb-top"><strong class="lb-title">Image</strong><div class="lb-controls"><button type="button" data-lb-prev aria-label="Previous image">Prev</button><button type="button" data-lb-next aria-label="Next image">Next</button><button type="button" data-lb-close aria-label="Close image gallery">Close</button></div></div><div class="lb-body"><img class="lb-image" alt=""></div><div class="lb-caption" aria-live="polite"></div></dialog></body>
 </html>

@@ -1,0 +1,43 @@
+{
+  "title": "The night sky",
+  "category": "Astrophotography",
+  "description": "My telescope by the window, the Moon coming and going, and a few nights when I stayed out long enough to see the stars.",
+  "cover": "004.webp",
+  "cover_position": [
+    58,
+    65
+  ],
+  "position": 5,
+  "order": [
+    "007.webp",
+    "004.webp",
+    "005.webp",
+    "013.webp",
+    "002.webp",
+    "009.webp",
+    "003.webp",
+    "010.webp",
+    "006.webp",
+    "008.webp",
+    "011.webp",
+    "014.webp",
+    "012.webp",
+    "001.webp"
+  ],
+  "captions": {
+    "001.webp": "A telescope set up by the window.",
+    "002.webp": "A thin orange crescent in a black sky.",
+    "003.webp": "A golden Moon above the rooftops.",
+    "004.webp": "Looking up beneath a sky full of stars.",
+    "005.webp": "A dark line of trees against a starry sky.",
+    "006.webp": "Stars coming out above a low horizon.",
+    "007.webp": "The Moon in close-up, with its darker maria in view.",
+    "008.webp": "Stars above the silhouette of a mountain.",
+    "009.webp": "A half-lit Moon in a dark sky.",
+    "010.webp": "Moonlight breaking through a patch of clouds.",
+    "011.webp": "Tall pines silhouetted against a deep blue sky.",
+    "012.webp": "A nighttime gathering under a patchy sky.",
+    "013.webp": "A blue star field above the edge of a roof.",
+    "014.webp": "A narrow opening in the night sky between a cliff and trees."
+  }
+}

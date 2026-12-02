@@ -1,0 +1,372 @@
+/* V4 opening with a single, continuously rotating globe. */
+.flight, .affiliation-section { --affiliation-surface: #efeee9; }
+.flight { --flight-night: #070b13; background: var(--flight-night); color: #f9f8f3; }
+.flight::after {
+  content: "";
+  display: block;
+  height: clamp(72px, 9.5vw, 142px);
+  background: linear-gradient(180deg,
+    var(--flight-night) 0%, #171f2b 18%, #4f5661 44%,
+    #aaadb0 70%, #e0dfda 89%, var(--affiliation-surface) 100%);
+}
+.flight-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(37px, 7svh, 71px);
+  background: linear-gradient(180deg, #070b1300, var(--flight-night));
+  pointer-events: none;
+}
+.flight-stage {
+  min-height: max(680px, 100svh);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  background: #070b13;
+}
+.flight-space, .flight-scrim { position: absolute; inset: 0; pointer-events: none; }
+.flight-space { z-index: -2; overflow: hidden; }
+.flight-space img, .flight-space video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 64% center;
+}
+.flight-space video { opacity: 0; transition: opacity .55s ease; }
+.flight-space video.is-playing { opacity: 1; }
+.flight-scrim {
+  z-index: -1;
+  background: linear-gradient(90deg, #060a13d9 0%, #070b13bd 26%, #070b1338 52%, transparent 74%),
+    linear-gradient(0deg, #060a13b8 0%, transparent 28%, transparent 84%, #060a1355 100%);
+}
+.flight-content { position: relative; z-index: 1; padding: calc(var(--nav) + 35px) 0 99px; }
+.flight .eyebrow, .luna-hero .eyebrow { color: #efc79f; }
+.flight h1 {
+  margin: 20px 0 18px; font-size: clamp(5.1rem, 11vw, 11rem); font-weight: 630;
+  letter-spacing: -.091em; line-height: .80;
+}
+.flight-role {
+  max-width: 555px; font-size: clamp(1.3rem, 2.36vw, 2.35rem);
+  max-inline-size: 18em; font-weight: 450; letter-spacing: -.036em;
+  margin: 26px 0 13px; line-height: 1.1;
+}
+.flight-description { max-width: 460px; color: #d3dae2; font-size: clamp(.95rem, 1.3vw, 1.09rem); line-height: 1.67; }
+.flight-affiliation { color: #c3c9cf; margin: 17px 0 0; font-size: .79rem; letter-spacing: .035em; }
+:is(.flight, .luna-hero, .luna-end) .btn { background: #e8bc8d; color: #1d1714; border-color: #e8bc8d; }
+:is(.flight, .luna-hero, .luna-end) .btn:hover { background: #ffd5a9; border-color: #ffd5a9; }
+:is(.flight, .luna-hero, .luna-end) .btn.outline { background: #080f19a3; color: #f3efe9; border-color: #8193a3; }
+:is(.flight, .luna-hero, .luna-end) .btn.outline:hover { background: #243746; border-color: #c2cbd3; }
+.flight-footer {
+  position: absolute; z-index: 2; left: 50%; bottom: 23px; transform: translateX(-50%);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-size: .72rem; color: #d4dce6;
+}
+.flight-scroll, .flight-controls { display: inline-flex; gap: 12px; align-items: center; }
+.flight-scroll span {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid #8092a4; font-size: 1.05rem;
+}
+.flight-scroll b { font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.flight-credit { font-size: .7rem; text-decoration: underline; text-underline-offset: 3px; }
+.flight-sky-toggle {
+  border-radius: 30px; padding: 5px 9px; color: #d1dbe4; border: 1px solid #64748a;
+  background: #080f19ad; font-size: .71rem; font-family: inherit; cursor: pointer;
+}
+.flight-sky-toggle:hover { border-color: #e8bc8d; }
+
+@media (max-width: 720px) {
+  .flight-stage { min-height: max(675px, 93svh); }
+  .flight-content { padding-top: calc(var(--nav) + 35px); padding-bottom: 91px; }
+  .flight-space img, .flight-space video { object-position: 70% center; }
+  .flight-scrim {
+    background: linear-gradient(90deg, #070b13ed, #070b13a5 51%, #070b1325 94%),
+      linear-gradient(0deg, #060a13e8 0%, #060a1390 30%, transparent 78%);
+  }
+  .flight h1 { font-size: clamp(4.3rem, 18vw, 7.7rem); margin-block: 17px; }
+  .flight-role { max-width: 380px; margin-top: 18px; font-size: clamp(1.25rem, 4.1vw, 1.7rem); }
+  .flight-description { max-width: 355px; font-size: .91rem; line-height: 1.55; }
+  .flight-affiliation { font-size: .73rem; margin-top: 14px; }
+  .flight-footer { bottom: 15px; }
+  .flight-credit { font-size: .67rem; }
+  .flight-scroll { gap: 7px; }
+  .flight-scroll span { width: 29px; height: 29px; }
+  .flight-controls { align-items: flex-end; flex-direction: column-reverse; gap: 4px; }
+  .flight-desktop-break { display: none; }
+}
+@media (min-width: 721px) and (max-height: 780px) {
+  .flight h1 { font-size: clamp(4rem, 9vw, 8.1rem); }
+  .flight-content { padding-top: calc(var(--nav) + 16px); }
+  .flight-role { margin-top: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-space video, .flight-sky-toggle { display: none; }
+}
+
+.affiliation-section { background: var(--affiliation-surface); padding: 36px 0 31px; border-bottom: 1px solid #d5dad9; }
+.affiliation-section h2 {
+  margin: 0 0 21px;
+  color: #4a5861;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .75rem;
+  font-weight: 740;
+}
+.affiliation-logos {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  gap: 3px;
+}
+.affiliation-logos li {
+  border-left: 1px solid #d7dbd9;
+  padding: 2px 12px 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 6px;
+}
+.affiliation-logos li:first-child { border-left: 0; }
+.affiliation-logo {
+  display: grid;
+  place-items: center;
+  height: 60px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.affiliation-logo img {
+  max-width: 118px;
+  width: 100%;
+  height: 53px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform .24s;
+}
+.affiliation-logos li:hover img { transform: translateY(-3px); }
+.affiliation-logos strong { color: #18262e; font-size: .79rem; line-height: 1.25; }
+.affiliation-logos small { color: #515f67; font-size: .68rem; line-height: 1.35; }
+
+/* LUNA-AEGIS */
+.luna-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 82% 60%, #253344, #0a111c 61%);
+  color: #f9f8f3;
+  padding: calc(var(--nav) + clamp(63px, 10vw, 160px)) 0 clamp(63px, 9.5vw, 140px);
+}
+.luna-hero-image {
+  position: absolute;
+  z-index: -2;
+  width: clamp(650px, 83vw, 1500px);
+  aspect-ratio: 1;
+  left: 76%;
+  top: 70%;
+  transform: translate(-43%, -50%) rotate(9deg);
+  opacity: .75;
+}
+.luna-hero-image img { width: 100%; }
+.luna-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #0a111cf9 0%, #0a111ce0 35%, transparent 77%),
+    linear-gradient(0deg, #0a111cd9 0%, transparent 40%);
+}
+.luna-breadcrumb { color: #b7c8d6; margin-bottom: 26px; font-size: .84rem; }
+.luna-breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.luna-breadcrumb span { color: #758c9e; padding: 0 7px; }
+.luna-hero h1 {
+  margin: 8px 0 14px;
+  font-size: clamp(4.7rem, 9.6vw, 10.1rem);
+  letter-spacing: -.083em;
+  font-weight: 650;
+  line-height: .92;
+  white-space: nowrap;
+}
+.luna-hero h1 span { color: #e8bc8d; }
+.luna-hero-lede {
+  color: #fffdfa;
+  font-size: clamp(1.65rem, 3.2vw, 3.2rem);
+  font-weight: 420;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  margin: 27px 0 13px;
+  max-width: 650px;
+}
+.luna-hero-description { max-width: 490px; color: #d2dce4; font-size: 1.02rem; }
+.luna-hero-affiliation { color: #bac6d0; margin-top: 23px; font-size: .8rem; }
+.luna-facts { background: #101c29; color: #f6f8fa; border-block: 1px solid #33414e; }
+.luna-facts dl {
+  margin-block: 0;
+  padding-block: 23px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.luna-facts dl > div {
+  padding: 6px 21px 6px 18px;
+  border-left: 1px solid #3b4e60;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+.luna-facts dl > div:first-child { padding-left: 0; border-left: 0; }
+.luna-facts dd { font-size: clamp(1.6rem, 3.6vw, 3.35rem); line-height: 1; letter-spacing: -.065em; margin: 0; }
+.luna-facts dt { color: #b3c2d0; font-size: .86rem; }
+.luna-intro > .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(32px, 9vw, 130px); }
+.luna-intro h2,
+.luna-method > .wrap > h2,
+.luna-end h2 { font-size: clamp(2.6rem, 6vw, 6.2rem); line-height: .98; letter-spacing: -.075em; margin: 13px 0; }
+.luna-intro p { line-height: 1.75; }
+.luna-method { background: #f6f5f0; }
+.luna-jump { display: flex; flex-wrap: wrap; gap: 7px 23px; margin: 25px 0 10px; font-size: .88rem; font-weight: 650; }
+.luna-jump a { color: #364d5d; text-decoration: underline; text-underline-offset: 4px; }
+.luna-chapter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(24px, 7vw, 100px);
+  padding: clamp(42px, 7vw, 95px) 0;
+  border-top: 1px solid #cbd1d1;
+  scroll-margin-top: calc(var(--nav) + 15px);
+}
+.luna-chapter:first-of-type { margin-top: 35px; }
+.luna-chapter:last-child { padding-bottom: 0; }
+.luna-chapter h3 { font-size: clamp(2rem, 3.65vw, 3.8rem); line-height: 1.04; letter-spacing: -.064em; margin: 14px 0 19px; }
+.luna-chapter-text { color: #243744; }
+.luna-chapter-text p { line-height: 1.66; }
+.luna-photo { margin: 0; overflow: hidden; background: #0a1422; color: #ccd9e5; border-radius: 10px; border: 1px solid #334453; }
+.luna-photo img { width: 100%; display: block; object-fit: cover; }
+.luna-photo-polar img { aspect-ratio: 1.25; background: radial-gradient(ellipse at 45% 55%, #172734, #080e17); object-fit: contain; }
+.luna-photo-base img { aspect-ratio: 1.35; object-position: 55% 40%; }
+.luna-photo figcaption { padding: 12px 14px; font-size: .73rem; line-height: 1.55; }
+.luna-photo figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.luna-objectives { margin-block: 24px 0; border-top: 1px solid #cbd1d1; }
+.luna-objectives > div { display: grid; grid-template-columns: 1.1fr 1fr; gap: 7px 12px; border-bottom: 1px solid #d7dada; padding: 8px 0; font-size: .83rem; }
+.luna-objectives dt { font-weight: 680; }
+.luna-objectives dd { margin: 0; color: #50626d; }
+.luna-pipeline {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0 0 0 21px;
+  border-left: 1px solid #8093a0;
+}
+.luna-pipeline li { position: relative; margin-bottom: 24px; }
+.luna-pipeline li::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 6px;
+  left: -26px;
+  border: 1px solid #496577;
+  border-radius: 50%;
+  background: #f6f5f0;
+}
+.luna-pipeline strong { display: block; margin-bottom: 4px; }
+.luna-pipeline span { color: #475b67; font-size: .9rem; }
+.luna-end { background: #12202d; color: #f4f4ef; }
+.luna-end .lede { color: #bfd0dc; max-width: 725px; }
+
+@media (max-width: 1000px) {
+  .affiliation-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 5px; }
+  .affiliation-logos li:nth-child(5) { border-left: 0; }
+}
+@media (max-width: 720px) {
+
+  .luna-hero-image { width: max(630px, 130vw); left: 66%; top: 53%; opacity: .51; }
+  .luna-hero h1 { font-size: clamp(2.9rem, 13vw, 5.4rem); }
+  .luna-hero-lede { font-size: clamp(1.5rem, 5.5vw, 2.3rem); margin-top: 18px; }
+  .luna-hero .actions { margin-top: 17px; }
+  .luna-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+  .luna-facts dl > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .luna-facts dt { font-size: .77rem; }
+  .luna-intro > .wrap, .luna-chapter { grid-template-columns: 1fr; gap: 17px; }
+  .luna-chapter .luna-chapter-text { order: -1; }
+}
+@media (max-width: 490px) {
+  .affiliation-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 4px; }
+  .affiliation-logos li:nth-child(odd) { border-left: 0; }
+  .affiliation-logos li { padding-inline: 8px; }
+}
+
+
+
+.luna-photo-expand {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.luna-photo-expand img { transition: transform .42s ease; }
+.luna-photo-expand:hover img { transform: scale(1.035); }
+.luna-photo-expand span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 8px;
+  border: 1px solid #728596;
+  border-radius: 3px;
+  background: #070e18ce;
+  color: #f5f4ed;
+  font: 600 .73rem system-ui, sans-serif;
+}
+.luna-photo-expand:focus-visible { outline-offset: -4px; }
+
+/* Research footage and figures belong on the LUNA-AEGIS page. */
+.luna-shadow { background: #0b1018; color: #f5f2ee; }
+.luna-shadow-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); align-items: center; gap: clamp(24px,6.6vw,90px); }
+.luna-shadow h2 { font-size: clamp(2.6rem, 5.2vw, 5.3rem); line-height: .99; letter-spacing: -.07em; }
+.luna-shadow .eyebrow, .luna-shadow h2 em { color: #e8bc8d; }
+.luna-shadow-grid p:not(.eyebrow) { color: #cbd4db; max-width: 49ch; line-height: 1.68; margin-top: 15px; }
+.luna-shadow-grid a { display: inline-block; margin-top: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.luna-shadow-figure { margin: 0; min-width: 0; }
+.luna-shadow-figure video { width: 100%; height: auto; aspect-ratio: 1; display: block; border: 1px solid #304153; background: #0b1018; }
+.luna-shadow-figure figcaption { color: #b6c4d2; font-size: .75rem; margin-top: 9px; }
+.luna-horizon, .luna-validation-plate { grid-column: 1 / -1; margin: 0; }
+.luna-horizon button { background: #fff; padding: clamp(10px,2.1vw,22px); border: 1px solid #bbc9c6; }
+.luna-horizon img, .luna-crosscheck img { width: 100%; height: auto; display: block; }
+.luna-horizon figcaption { color: #566a78; font-size: .81rem; margin-top: 9px; }
+.luna-layout-key { display: flex; flex-wrap: wrap; gap: 5px 12px; padding: 0 14px 14px; color: #bac9d6; font-size: .71rem; }
+.luna-validation-plate > p { max-width: 70ch; color: #344756; margin-bottom: 19px; }
+.luna-crosscheck { padding: clamp(14px,2.7vw,34px); border: 1px solid #c1ccca; border-radius: 8px; background: #e8ece8; }
+.luna-crosscheck-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 13px; }
+.luna-crosscheck-head h4 { margin: 0; font-size: 1.03rem; }
+.luna-crosscheck-head p { color: #51646e; font-size: .83rem; margin: 3px 0 0; }
+.luna-switch { display: flex; flex-wrap: wrap; gap: 7px; }
+.luna-switch button { background: transparent; padding: 8px 11px; border: 1px solid #637883; color: #173248; border-radius: 4px; cursor: pointer; font: 650 .79rem system-ui; }
+.luna-switch button[aria-pressed="true"], .luna-switch button:hover { color: #ecf4f4; background: #213747; }
+.luna-crosscheck-plates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.luna-crosscheck[data-enhanced] .luna-crosscheck-plates { grid-template-columns: minmax(0, 550px); }
+.luna-crosscheck figure { margin: 0; min-width: 0; }
+.luna-crosscheck img { aspect-ratio: 1; object-fit: cover; }
+.luna-crosscheck figcaption { margin-top: 7px; color: #344b5b; font-size: .78rem; min-height: 25px; }
+.luna-crosscheck figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.luna-map-key { display: flex; flex-wrap: wrap; gap: 4px 11px; }
+.luna-map-key span::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--swatch); border: 1px solid #6b8286; margin-right: 5px; }
+.key-lit { --swatch: #dfe8e7; }
+.key-dark { --swatch: #131d27; }
+.key-nasa { --swatch: #4199c4; }
+.key-aegis { --swatch: #deb166; }
+
+@media (max-width: 720px) {
+  .luna-shadow-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .luna-crosscheck-plates { grid-template-columns: minmax(0,1fr); }
+}
+@media (min-width: 880px) {
+  .luna-crosscheck[data-enhanced] {
+    display: grid;
+    grid-template-columns: minmax(0,.73fr) minmax(0,1.27fr);
+    gap: clamp(17px,3vw,42px);
+    align-items: start;
+  }
+  .luna-crosscheck[data-enhanced] .luna-crosscheck-head { display: grid; align-content: start; gap: 16px; }
+  .luna-crosscheck[data-enhanced] .luna-crosscheck-plates { grid-template-columns: minmax(0,1fr); }
+}

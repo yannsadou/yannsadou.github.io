@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://yannsadou.github.io/</loc>
-    <lastmod>2025-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
+<url><loc>https://yannsadou.github.io/</loc></url>
+<url><loc>https://yannsadou.github.io/projects.html</loc></url>
+<url><loc>https://yannsadou.github.io/research.html</loc></url>
+<url><loc>https://yannsadou.github.io/cv.html</loc></url>
+<url><loc>https://yannsadou.github.io/teaching.html</loc></url>
+<url><loc>https://yannsadou.github.io/paintings.html</loc></url>
+<url><loc>https://yannsadou.github.io/photography.html</loc></url>
+<url><loc>https://yannsadou.github.io/moonexploration.html</loc></url>
+<url><loc>https://yannsadou.github.io/biceparray.html</loc></url>
+<url><loc>https://yannsadou.github.io/darkmatter.html</loc></url>
+<url><loc>https://yannsadou.github.io/mkids.html</loc></url>
+<url><loc>https://yannsadou.github.io/marsexploration.html</loc></url>
+<url><loc>https://yannsadou.github.io/spacestation.html</loc></url>
 </urlset>

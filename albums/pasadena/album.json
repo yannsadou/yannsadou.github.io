@@ -1,0 +1,13 @@
+{
+  "title": "My time in Pasadena",
+  "location": "California",
+  "date": "2024–2025",
+  "category": "Travel",
+  "description": "A few photographs from the years I spent working in California.",
+  "cover": "01-jpl.webp",
+  "captions": {
+    "01-jpl.webp": "Outside the Jet Propulsion Laboratory in Pasadena.",
+    "02-caltech.webp": "Yann at Caltech."
+  },
+  "listed": false
+}

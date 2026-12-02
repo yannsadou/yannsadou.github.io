@@ -1,259 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>CV & Documents – Yann Sadou</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <style>
-    /* =========================================================
-       STAR BACKGROUND (canvas)
-    ========================================================= */
-    #stars{
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Put content above stars */
-    header, main{
-      position: relative;
-      z-index: 1;
-    }
-
-    /* =========================================================
-       THEME
-    ========================================================= */
-    :root{
-      --fg: rgba(255,255,255,0.92);
-      --fg-soft: rgba(255,255,255,0.70);
-      --border-soft: rgba(255,255,255,0.14);
-      --shadow-strong: 0 18px 60px rgba(0,0,0,0.30);
-      --radius-xl: 18px;
-      --max-width: 1400px;
-      --accent: #7cc7ff;
-    }
-
-    *{ box-sizing: border-box; }
-
-    body{
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, system-ui, "SF Pro Text",
-        "Helvetica Neue", Arial, sans-serif;
-      background: transparent; /* let stars show */
-      color: var(--fg);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    a{ color: var(--accent); text-decoration: none; }
-    a:hover{ text-decoration: underline; }
-
-    /* =========================================================
-       HEADER
-    ========================================================= */
-    header{
-      padding: 18px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      max-width: var(--max-width);
-      margin: 0 auto;
-
-      /* subtle glass bar */
-      border-bottom: 1px solid rgba(255,255,255,0.10);
-      backdrop-filter: blur(16px);
-      background: rgba(255,255,255,0.04);
-    }
-
-    .title{
-      font-size: 24px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-
-    .back-link{
-      font-size: 13px;
-      color: rgba(255,255,255,0.86);
-      text-decoration: none;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 6px 12px;
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(10px);
-      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
-    }
-    .back-link:hover{
-      background: rgba(255,255,255,0.10);
-      border-color: rgba(124,199,255,0.22);
-      transform: translateY(-1px);
-      text-decoration: none;
-    }
-
-    /* =========================================================
-       MAIN
-    ========================================================= */
-    main{
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 24px 20px 40px;
-      font-size: 14px;
-      color: var(--fg-soft);
-    }
-
-    /* =========================================================
-       GLASS CARDS (same vibe as index)
-    ========================================================= */
-    .card{
-      border-radius: var(--radius-xl);
-      padding: 16px 18px;
-      margin-bottom: 18px;
-
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      backdrop-filter: blur(16px);
-
-      box-shadow: var(--shadow-strong),
-        inset 0 1px 0 rgba(255,255,255,0.10);
-
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      background:
-        radial-gradient(700px 260px at 18% 0%, rgba(124,199,255,0.12), transparent 60%),
-        radial-gradient(650px 240px at 85% 0%, rgba(255,255,255,0.07), transparent 55%);
-      pointer-events:none;
-      opacity: 0.85;
-    }
-
-    .card-title{
-      position: relative;
-      font-weight: 650;
-      margin-bottom: 6px;
-      font-size: 15px;
-      color: rgba(255,255,255,0.92);
-    }
-
-    .card p{
-      position: relative;
-      margin: 0;
-      color: rgba(255,255,255,0.78);
-      line-height: 1.6;
-    }
-
-    /* =========================================================
-       BUTTONS (keep Apple-ish, but readable on dark)
-    ========================================================= */
-    .button-row{
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-      margin-bottom: 2px;
-    }
-
-    .btn{
-      border-radius: 999px;
-      padding: 8px 14px;
-      border: 1px solid rgba(255,255,255,0.18);
-      font-size: 13px;
-
-      background: rgba(255,255,255,0.07);
-      color: rgba(255,255,255,0.88);
-      text-decoration: none;
-
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-
-      backdrop-filter: blur(12px);
-
-      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
-    }
-
-    .btn:hover{
-      background: rgba(255,255,255,0.10);
-      border-color: rgba(124,199,255,0.22);
-      transform: translateY(-1px);
-      text-decoration: none;
-    }
-
-    /* =========================================================
-       PDF FRAME (same frame vibe)
-    ========================================================= */
-    .pdf-container{
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(16px);
-      box-shadow: var(--shadow-strong), inset 0 1px 0 rgba(255,255,255,0.08);
-    }
-
-    .pdf-container iframe{
-      width: 100%;
-      height: 650px;
-      border: none;
-      display: block;
-      background: transparent;
-    }
-
-    @media (max-width: 700px){
-      .pdf-container iframe{ height: 440px; }
-      header{ gap: 12px; }
-      .title{ font-size: 20px; }
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      .btn, .back-link{ transition: none; }
-      .btn:hover, .back-link:hover{ transform: none; }
-    }
-  </style>
-</head>
-
-<body>
-  <!-- STARS -->
-  <canvas id="stars" aria-hidden="true"></canvas>
-
-  <header>
-    <div class="title">CV & Academic Documents</div>
-    <a class="back-link" href="index.html">← Back to main site</a>
-  </header>
-
-  <main>
-    <div class="card">
-      <div class="card-title">Curriculum Vitae (PDF)</div>
-      <p>
-        You can download or view my latest academic CV below. It summarizes
-        my education, research experience, technical skills, and selected projects.
-      </p>
-
-      <div class="button-row">
-        <a class="btn" href="assets/cv/CV Yann Sadou.pdf" target="_blank" rel="noopener">
-          View in browser
-        </a>
-        <a class="btn" href="assets/cv/CV Yann Sadou.pdf" download>
-          Download PDF
-        </a>
-      </div>
-    </div>
-
-    <div class="pdf-container">
-      <iframe src="assets/cv/CV Yann Sadou.pdf" title="Yann Sadou CV"></iframe>
-    </div>
-  </main>
-
-  <!-- stars.js must be reachable from this page -->
-  <script src="stars.js"></script>
-</body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090f17"><meta name="description" content="Academic background and engineering experience of Yann Sadou, space systems engineer and aerospace PhD researcher."><meta name="author" content="Yann Sadou"><title>CV &amp; Academic Background | Yann Sadou</title><link rel="canonical" href="https://yannsadou.github.io/cv.html"><meta property="og:type" content="website"><meta property="og:title" content="CV &amp; Academic Background | Yann Sadou"><meta property="og:description" content="Academic background and engineering experience of Yann Sadou, space systems engineer and aerospace PhD researcher."><meta property="og:url" content="https://yannsadou.github.io/cv.html"><meta property="og:image" content="https://yannsadou.github.io/assets/media/portrait.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yann Sadou", "url": "https://yannsadou.github.io/", "jobTitle": "PhD Researcher in Aerospace Engineering", "affiliation": {"@type": "Organization", "name": "Politecnico di Milano"}, "sameAs": ["https://orcid.org/0009-0004-6736-5677"], "image": "https://yannsadou.github.io/assets/media/portrait.webp"}</script><noscript><style>.menu-toggle{display:none!important}@media(max-width:850px){.site-header{height:auto;position:relative;margin:0}.nav-wrap{flex-wrap:wrap;padding:10px 0}.nav-links{position:static;display:flex;flex-direction:row;flex-wrap:wrap;padding:0;gap:6px;max-height:none}.nav-links a{font-size:.8rem;border:0;padding:4px}.hero,.page-hero{padding-top:55px}}.lab-tabs,.filter-bar,.search-box{display:none}</style></noscript></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html" aria-label="Yann Sadou, homepage"><img class="brand-mark" src="assets/mark.svg" width="36" height="36" alt=""><span>Yann Sadou<small>Space systems engineer</small></span></a><button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="nav-links" id="site-nav" aria-label="Main navigation"><a href="projects.html">Work</a><a href="research.html">Research</a><a href="index.html#about">About</a><a href="teaching.html">Teaching</a><a href="paintings.html">Art</a><a href="photography.html">Photography</a><a href="index.html#contact">Contact</a><a href="cv.html" class="nav-cv" aria-current="page">CV</a></nav>
+</div></header>
+<main id="main"><section class="page-hero image-hero"><img src="assets/media/caltech-portrait.webp" alt="" width="1800" height="1350" class="page-hero-image" fetchpriority="high"><div class="wrap"><div class="breadcrumb"><a href="index.html">Home</a><span>/</span>CV & background</div><p class="eyebrow">Curriculum vitae</p>
+<h1>An engineer across disciplines.</h1>
+<p class="lede">A short overview of my academic and research background, along with my existing downloadable CV.</p>
+<div class="actions"><a class="btn" href="assets/documents/Yann-Sadou-CV.pdf" download>Download CV (PDF)</a><a class="btn outline" href="assets/documents/Yann-Sadou-CV.pdf" target="_blank" rel="noopener">View PDF</a></div></div></section>
+<section class="section"><div class="wrap cv-layout"><aside class="cv-actions"><img src="assets/media/portrait.webp" alt="Yann Sadou" width="1120" height="1400" class="" loading="lazy" decoding="async"><h3>Yann Sadou</h3>
+<p>Space systems engineer<br>PhD researcher · Milan, Italy</p>
+<a class="btn" href="assets/documents/Yann-Sadou-CV.pdf" download>Download CV (PDF)</a><a class="btn outline" href="assets/documents/Yann-Sadou-CV.pdf" target="_blank" rel="noopener">View CV in browser</a><a class="btn outline" href="https://orcid.org/0009-0004-6736-5677" target="_blank" rel="noopener noreferrer">ORCID</a><p style="font-size:.8rem;margin-top:16px">The downloadable PDF is the version included in my original portfolio. The overview on this page reflects my current research background.</p>
+</aside>
+<div><div class="cv-block"><h2>Research & experience</h2>
+<div class="cv-row"><time>Nov 2025–present</time><div><strong>PhD Researcher · Politecnico di Milano</strong><p>Aerospace Engineering, ASTRA group. Digital twins and optimisation of hybrid lunar surface power architectures with ABB.</p>
+</div></div><div class="cv-row"><time>2025</time><div><strong>Research Assistant · Caltech, BICEP Array</strong><p>Detector module testing, micro-wirebonding, optical and electrical characterization, focal-plane integration.</p>
+</div></div><div class="cv-row"><time>2024–2025</time><div><strong>Researcher · Caltech, Golwala group</strong><p>Cryogenic detector technology: dilution-fridge integration, optical reconstruction and MKID instrumentation.</p>
+</div></div><div class="cv-row"><time>Apr–Oct 2023</time><div><strong>SEEDS XV · ESA / ASI / CNES programme</strong><p>EDL and electrical power work for a crewed Mars lander; techno-economic study for a European commercial space station.</p>
+</div></div><div class="cv-row"><time>Earlier / ongoing</time><div><strong>Mathematics teacher and STEM mentor</strong><p>Classroom teaching, private tutoring, academic mentoring and outreach.</p>
+</div></div></div><div class="cv-block"><h2>Education</h2>
+<div class="cv-row"><time>2025–present</time><div><strong>PhD in Aerospace Engineering · Politecnico di Milano</strong><p>Department of Aerospace Science and Technology · ASTRA.</p>
+</div></div><div class="cv-row"><time>2023–2024</time><div><strong>Advanced Master · ISAE-SUPAERO</strong><p>Space Systems Engineering · Toulouse; Excellence Award finalist.</p>
+</div></div><div class="cv-row"><time>Prior studies</time><div><strong>MSc in Energy Engineering · Universidad Politécnica de Madrid</strong><p>International double-degree with Arts et Métiers.</p>
+</div></div><div class="cv-row"><time>Prior studies</time><div><strong>Diplôme d’ingénieur · Arts et Métiers ParisTech</strong><p>Mechanical and energy engineering, following CPGE PCSI–PSI.</p>
+</div></div></div><div class="cv-block"><h2>Areas of expertise</h2>
+<div class="workstreams"><article class="stream"><p class="kicker">Systems</p>
+<h3>Architecture &amp; trade studies</h3>
+<p>Mission design, requirements, electrical power, PMAD, modelling and multi-objective optimisation.</p>
+</article>
+<article class="stream"><p class="kicker">Engineering</p>
+<h3>Hardware &amp; integration</h3>
+<p>Mechanical CAD, thermal analysis, cryogenics, optics, RF interconnects and experimental test.</p>
+</article>
+<article class="stream"><p class="kicker">Software</p>
+<h3>Computational modelling</h3>
+<p>Python, MATLAB, numerical simulation, data analysis, SPICE and SysML/MBSE.</p>
+</article>
+<article class="stream"><p class="kicker">Languages</p>
+<h3>International communication</h3>
+<p>French, English, Spanish, Italian and Occitan.</p>
+</article>
+</div></div></div></div></section>
+</main>
+<footer class="site-footer" id="contact"><div class="wrap"><div class="footer-main"><div><p class="eyebrow">Get in touch</p>
+<h2>Let's talk about<br>what comes next.</h2>
+<p>If you work on space infrastructure, power systems or mission architecture — or if you are a student trying to find your way into aerospace — I would genuinely enjoy hearing from you.</p>
+<a class="contact-link" href="mailto:yann.sadou@polimi.it">yann.sadou@polimi.it</a><p class="muted" style="font-size:.85rem;margin-top:8px">Based in Milan, Italy · Open to research and engineering collaborations</p>
+</div><div class="footer-column"><strong>Explore</strong><a href="projects.html">Project portfolio</a><a href="research.html">Research & publications</a><a href="cv.html">CV & background</a><a href="teaching.html">Teaching & mentoring</a><a href="paintings.html">Art & paintings</a><a href="photography.html">Photography</a><a href="index.html#letterbox">Adventurer’s letterbox</a></div><div class="footer-column"><strong>Elsewhere</strong><a class="" href="https://orcid.org/0009-0004-6736-5677" target="_blank" rel="noopener noreferrer">ORCID</a><a class="" href="assets/documents/Yann-Sadou-CV.pdf" download>Download CV</a><a href="index.html#medias">Interviews & media</a></div></div><div class="footer-bottom"><span>© 2026 Yann Sadou. Built for the curious.</span><span>Per aspera ad astra · <a href="index.html">Home</a></span></div></div></footer>
+<button class="back-top" type="button" hidden>Back to top</button><dialog class="lightbox" aria-label="Image gallery"><div class="lb-top"><strong class="lb-title">Image</strong><div class="lb-controls"><button type="button" data-lb-prev aria-label="Previous image">Prev</button><button type="button" data-lb-next aria-label="Next image">Next</button><button type="button" data-lb-close aria-label="Close image gallery">Close</button></div></div><div class="lb-body"><img class="lb-image" alt=""></div><div class="lb-caption" aria-live="polite"></div></dialog></body>
 </html>

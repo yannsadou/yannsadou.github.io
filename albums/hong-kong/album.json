@@ -1,0 +1,41 @@
+{
+  "title": "Hong Kong",
+  "category": "Travel",
+  "description": "Light between the towers, a busy night market and quieter moments by the water.",
+  "cover": "008.webp",
+  "cover_position": [
+    50,
+    37
+  ],
+  "position": 2,
+  "order": [
+    "008.webp",
+    "002.webp",
+    "003.webp",
+    "010.webp",
+    "007.webp",
+    "009.webp",
+    "006.webp",
+    "001.webp",
+    "013.webp",
+    "011.webp",
+    "005.webp",
+    "012.webp",
+    "004.webp"
+  ],
+  "captions": {
+    "001.webp": "City lights seen from a balcony at night.",
+    "002.webp": "Pedestrians and bright signs in a crowded night market.",
+    "003.webp": "A ferry crossing the harbour below a wooded path.",
+    "004.webp": "A collage of wildlife and flowers from the trip.",
+    "005.webp": "A stone church façade above the surrounding streets.",
+    "006.webp": "A pink street installation framed by high-rises.",
+    "007.webp": "Life at street level between tightly packed buildings.",
+    "008.webp": "The setting sun at the end of a busy street.",
+    "009.webp": "A double-decker bus in the late-afternoon traffic.",
+    "010.webp": "A temple roof against a clear blue sky.",
+    "011.webp": "Red lanterns in a shaded courtyard.",
+    "012.webp": "A collage of dishes from the trip.",
+    "013.webp": "The Tian Tan Buddha above the long approach of stone steps."
+  }
+}

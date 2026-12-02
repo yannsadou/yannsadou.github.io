@@ -1,0 +1,58 @@
+.letterbox-section { background: #eae8df; }
+.letterbox-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .91fr);
+  align-items: center;
+  gap: clamp(20px,4vw,60px);
+  padding: clamp(16px,3.8vw,48px);
+  background: #fbf7ec;
+  color: #25313a;
+  border: 1px solid #cfc5b2;
+  border-radius: 12px;
+}
+.letterbox-intro { display: grid; grid-template-columns: 102px minmax(0,1fr); gap: 18px; align-items: center; }
+.letterbox-intro h2 { font-size: clamp(1.85rem,3.45vw,3.7rem); line-height: 1; letter-spacing: -.06em; margin-bottom: 11px; }
+.letterbox-intro .eyebrow { color: #7a503c; }
+.letterbox-intro p:not(.eyebrow) { color: #4a5b62; font-size: .94rem; line-height: 1.57; }
+.postbox-art { width: 102px; height: 130px; position: relative; }
+.postbox-stand { position: absolute; width: 14px; height: 58px; bottom: 1px; left: 42px; border-radius: 3px 3px 1px 1px; background: linear-gradient(90deg,#64584a,#9b8166); box-shadow: 0 2px 3px #463e3444; }
+.postbox-body {
+  position: absolute; top: 16px; left: 7px; width: 79px; height: 61px;
+  border: 2px solid #884431; border-radius: 27px 25px 6px 6px;
+  background: linear-gradient(108deg,#b96e51,#a95444 78%);
+  box-shadow: inset 6px 1px #e2a47944, 1px 4px 8px #50251e28;
+}
+.postbox-body::after { content: ""; position: absolute; left: 8px; right: 7px; bottom: 6px; border-bottom: 1px solid #743c2e90; }
+.postbox-slot { position: absolute; width: 39px; height: 6px; left: 17px; top: 25px; background: #4a2d28; border-radius: 2px; }
+.postbox-envelope { position: absolute; width: 29px; height: 16px; top: 25px; left: 24px; transform: rotate(-12deg); border: 1px solid #876d4f; background: #f6e2bb; border-radius: 2px; }
+.postbox-envelope::before { content: ""; position: absolute; width: 14px; height: 14px; border-left: 1px solid #9a7a5a; border-bottom: 1px solid #9a7a5a; transform: rotate(-45deg); left: 6px; top: -8px; }
+.postbox-flag { position: absolute; top: 6px; left: 74px; width: 5px; height: 37px; border-radius: 2px; background: #8d5c44; transform: rotate(9deg); }
+.postbox-flag::before { content: ""; position: absolute; top: 0; left: 2px; width: 19px; height: 10px; border: 1px solid #9c6549; border-radius: 2px; background: #efbd78; }
+.letterbox-form label { display: block; font-size: .82rem; font-weight: 720; margin-bottom: 5px; }
+.letterbox-form textarea {
+  width: 100%;
+  min-height: 105px;
+  resize: vertical;
+  padding: 10px 11px;
+  border: 1px solid #b7b7a9;
+  border-radius: 5px;
+  background: #fffdfa;
+  color: #25313a;
+  font: inherit;
+  font-size: .88rem;
+}
+.letterbox-form textarea:disabled { background: #f1eee5; opacity: 1; }
+.letterbox-hint { color: #56636b; font-size: .75rem; line-height: 1.5; margin: 5px 0 10px; }
+.letterbox-hint a { text-decoration: underline; }
+.letterbox-form .btn { min-height: 38px; padding: 7px 12px; font-size: .83rem; background: #334d50; border-color: #334d50; color: #fff8f0; }
+.letterbox-form .btn:disabled { opacity: .59; cursor: not-allowed; }
+.letterbox-form .btn:not(:disabled):hover { background: #234541; }
+.letterbox-status { margin-top: 6px; font-size: .78rem; min-height: 1.35em; }
+.letterbox-status[data-state="success"] { color: #285d46; }
+.letterbox-status[data-state="error"] { color: #8f2f25; }
+
+@media (max-width: 720px) {
+  .letterbox-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .letterbox-intro { grid-template-columns: 71px minmax(0, 1fr); gap: 11px; }
+  .postbox-art { transform: scale(.71); transform-origin: left center; }
+}

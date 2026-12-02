@@ -1,0 +1,14 @@
+{
+  "title": "Across Europe with SEEDS XV",
+  "location": "Leicester, Turin and Noordwijk",
+  "date": "2023",
+  "category": "Travel",
+  "description": "A few stops from the international space-systems programme that took our team through three countries.",
+  "cover": "01-estec.webp",
+  "captions": {
+    "01-estec.webp": "Presenting the SEEDS XV work at ESA ESTEC in the Netherlands.",
+    "02-leicester.webp": "The SEEDS XV team at Space Park Leicester.",
+    "03-turin.webp": "The SEEDS XV team on a visit in Turin."
+  },
+  "listed": false
+}

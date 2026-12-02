@@ -1,0 +1,39 @@
+{
+  "title": "Italy",
+  "category": "Travel",
+  "description": "Milan at street level, rooftops by the water and a few very good excuses to leave the city for a day.",
+  "cover": "011.webp",
+  "cover_position": [
+    50,
+    54
+  ],
+  "position": 3,
+  "order": [
+    "011.webp",
+    "005.webp",
+    "001.webp",
+    "007.webp",
+    "008.webp",
+    "009.webp",
+    "010.webp",
+    "002.webp",
+    "003.webp",
+    "004.webp",
+    "006.webp",
+    "012.webp"
+  ],
+  "captions": {
+    "001.webp": "Terracotta rooftops looking out over the water.",
+    "002.webp": "A cypress on a hillside overlooking a mountain lake.",
+    "003.webp": "The evening sky reflected in a quiet lake.",
+    "004.webp": "A mushroom-shaped marker in a bright green Alpine meadow.",
+    "005.webp": "The domed church of Santa Maria delle Grazie in Milan.",
+    "006.webp": "A view over the coast from a railing above the sea.",
+    "007.webp": "The tower and courtyard of Milan’s Sforza Castle.",
+    "008.webp": "Laundry drying between apartment buildings.",
+    "009.webp": "A pair of statues framed by a broad stone arch.",
+    "010.webp": "A cobbled street leading towards a stone gate.",
+    "011.webp": "Milan’s tram wires silhouetted against an orange sunset.",
+    "012.webp": "A hillside village at the edge of the sea."
+  }
+}
